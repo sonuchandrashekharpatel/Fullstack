@@ -493,5 +493,5 @@ SELECT * FROM cars
 
 -- SELECT * FROM cars
 
-SELECT price, brand  FROM cars
+-- SELECT price, brand  FROM cars
 

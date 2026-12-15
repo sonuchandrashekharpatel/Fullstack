@@ -604,24 +604,22 @@ e.g. '_-Type'
 	Select the brand, model, color and year
 		find any car where the color includes 'green'
 */
--- SELECT brand, model, color, year FROM cars
-    -- WHERE color LIKE '%green%';
+SELECT brand, year, model, color FROM cars
+	WHERE color LIKE '%green%';
 
 /*
 	Select the brand, model, color and year
 		find any car where the not color includes 'green'
 */
+SELECT brand, model, color
 
--- SELECT brand, model, color, year FROM cars
-    -- WHERE color NOT LIKE '%green%';
 
 /*
 	Select the brand, model, color and year for cars
 		where the model is 'DB' followed by any other single character
 */
 
--- SELECT brand, model, color, year FROM cars
-    -- WHERE model LIKE 'DB_'
+
 
 
 
@@ -631,6 +629,9 @@ e.g. '_-Type'
 "" is used for column
 '' is used from string values like color = 'yellow' in this case
 
+!= used for NOT EQUAL TO
+<> = used for NOT EQUAL TO
+
  */
 /*
 	Filter out cars from 1965
@@ -639,8 +640,6 @@ e.g. '_-Type'
 	Find cars which are not yellow
 		Select the brand, model, price and color
 */
--- SELECT brand, model, price, color FROM cars
---     WHERE color <> 'yellow'
 
 
 /* Lesson 6: Numerical Filtering */
@@ -653,7 +652,8 @@ e.g. '_-Type'
 /* Lesson 5: WHERE clause */
 -- Select the brand, model, condition and price from cars
 	-- where the condition equals 0
-
+-- SELECT brand, model, condition, price FROM cars
+	-- WHERE condition = 0
 
 /* Lesson 4: Selecting Columns */
 -- "Show me the brand model prices of cars"

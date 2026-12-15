@@ -175,6 +175,18 @@ Use Cases         Structured data, complex joins      Large-scale, unstructured 
 
 /* Lesson 1: Introduction */
 /* 
+ Teacher: Gregor Thompson
+
+1. What database are
+2. SQL vs NoSQL techniques
+3. Developing with databases
+4. Managed and self-hosted
+
+And an introduction to our SQL project...
+
+*/
+
+/* 
 Databases are used in software applications to store, manage
 and retrieve data.
 
@@ -201,17 +213,8 @@ Tables hold data on the cars in stock, staff who are employed, and location of d
 
 
 */
-/* 
- Teacher: Gregor Thompson
 
-1. What database are
-2. SQL vs NoSQL techniques
-3. Developing with databases
-4. Managed and self-hosted
 
-And an introduction to our SQL project...
-
-*/
 
 
 /* 
