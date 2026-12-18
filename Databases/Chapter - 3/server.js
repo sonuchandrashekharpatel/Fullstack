@@ -141,6 +141,7 @@ Using Web Application Firewalls
 
 
 /* Lesson 8: Full join, inner join and drop */
+
 import { PGlite } from '@electric-sql/pglite';
 import fs from 'fs';
 
@@ -181,7 +182,6 @@ import fs from 'fs';
   console.table(response.rows)
 
 })();
-
 
 /* Lesson 7: Left and Right Join */
 
@@ -227,8 +227,8 @@ import fs from 'fs';
   console.table(response.rows)
 
 })();
- */
 
+ */
 /* Lesson 4: Populating tables */
 /* 
 import { PGlite } from "@electric-sql/pglite"
@@ -260,8 +260,8 @@ import fs from "fs";
 
   console.clear()
   console.table(response.rows)
-})();
- */
+})(); */
+
 
 /* Lesson 3: Creating tables */
 /* 
@@ -290,8 +290,8 @@ import fs from 'fs';
 
   console.clear();
   console.table(response.rows);
-})();
- */
+})(); */
+
 
 /* Lesson 2: Setup */
 /* 

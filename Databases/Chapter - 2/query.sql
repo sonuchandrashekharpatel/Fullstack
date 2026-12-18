@@ -44,18 +44,13 @@ Recap:
 		condition is 0
 */
 
--- DELETE FROM cars
--- 	WHERE condition = 0
+DELETE cars
 
 /*
 	Delete any record from the cars table where sold is TRUE
 */
 
-/* 
-DELETE FROM cars 
-	WHERE 
-	sold = TRUE
- */
+
 
 /* Lesson 23: UPDATE */
 /*
@@ -63,6 +58,11 @@ DELETE FROM cars
 		set the condition to 5
 		and the price to 465000
 */
+
+/* UPDATE cars
+    SET price = 465000,
+    condition = 5
+    WHERE id = 14 */
 /* 
 UPDATE cars SET
     condition = 5,
@@ -85,17 +85,32 @@ UPDATE cars SET
 -- UPDATE cars SET
 
 /* Lesson 22: INSERT INTO */
-/* 
+/*
+Retro rides have acquired two new cars this week:
+    1. A Ford Escort RS2000 from 1978 in blue
+    the car is from 1978, a 4/5 condition
+    the car has not been sold and is listed at $39,000
 
+    2. A 1977 Aston Martin V8 Vantage in dark green
+    The car is in perfect condition
+    and is listed for sale at $145,000
+*/
+-- INSERT INTO cars (brand, model, year, color, sold, condition, price)
+--     VALUES('Ford', 'Escort RS2000', 1978, 'blue', FALSE, 4, 39000),
+--         ('Aston Martin', 'V8 Vantage', 1977, 'dark green', FALSE, 5, 145000);
+
+/*
+	Insert these two cars to the cars table:
+		1. Brand: Chevrolet, model: Bel Air, year: 1955,
+			retail_price: 50000, color: purple, condition 5, sold: false
+		2. Brand: Porsche, model: 944 Turbo, year: 1986,
+			retail_price: 48000, color: white, condition: 4, sold: false
 */
 /* 
-INSERT INTO cars (
- brand, model, year, price, color, condition, sold
-) VALUES (
-    'Chevrolet', 'Bel Air', 1955, 50000, 'purple', 5, false
-), (
-    'Porsche', '944 Turbo', 1986, 48000, 'white', 4, false
-) */
+INSERT INTO cars (brand, model, year, condition, sold, price, color)
+    VALUES ('Chevrolet', 'Bel Air', 1955, 5, false, 50000, 'purple'),
+    ('Porsche', '944 Turbo', 1986, 4, false, 48000, 'white'); 
+*/
 
 /* Lesson 21: Manipulating data */
 /* 
@@ -132,23 +147,13 @@ Select color and count how many cars have each color
 Sfw ghol
 
  */
-/* 
-SELECT brand, model, year FROM cars
-    WHERE sold IS FALSE
-    ORDER by year
-    LIMIT 5;
-     */
-/* 
-SELECT color, COUNT(color) AS count FROM cars
-    WHERE sold IS FALSE
-    GROUP BY color
-    HAVING COUNT(color) > 2
-    ORDER BY count DESC;
- */
-    
 
 
 /* Lesson 19: HAVING */
+/* 
+Writing Order : SFWGHOL
+Execution Order: FWGHSOL
+ */
 /*
 	Select:
 		* year
@@ -161,6 +166,7 @@ SELECT color, COUNT(color) AS count FROM cars
 		only show years where more than one car has been sold from that year
 	order the result by car_count
 */
+
 
 /* 
 SELECT year, COUNT(year) AS car_count, MAX(price), MIN(price) FROM cars
@@ -175,6 +181,7 @@ SELECT year, COUNT(year) AS car_count, MAX(price), MIN(price) FROM cars
 	Select the condition, and a count of the condition from cars
 		group by the condition column
 */
+
 
 /* 
 SELECT condition,
@@ -207,6 +214,12 @@ SELECT condition,
 
 */
 
+/* SELECT 
+    CEIL(AVG(price)) AS avg_price,
+    MAX(price),
+    MIN(price)
+FROM cars
+    WHERE sold IS TRUE; */
 /* 
 SELECT FLOOR(AVG(price)) AS average_price FROM cars
     where brand = 'Bentley';
@@ -242,18 +255,20 @@ Sum the price of cars
 Use the alias total_earnings in your output
 */
 
-/* 
 -- SELECT SUM(price) AS total_earnings FROM cars
 --     WHERE sold IS TRUE;
- */
+
+-- SELECT COUNT(id) AS unsold_cars FROM cars
+--     WHERE sold IS FALSE;
 
 /* Lesson 15: LIMIT */
 /* 
 shade of color is 'red'
 not sold 
-obder by price
+order by price
 limit 5
 */
+
 
 /* 
 -- SELECT brand, model, color, price FROM cars
@@ -269,8 +284,11 @@ Select the brand, model, condition and price from cars
     and by price in ascending order
 */
 
+
+
 /* -- SELECT brand, model, condition, price FROM cars
 --     ORDER BY condition DESC, price;
+
 
 SELECT brand, model, condition, price FROM cars
     WHERE sold IS FALSE
@@ -298,17 +316,19 @@ Select brand, model, and color from cars
 
  */
 
+
+
 /* 
--- SELECT brand, model, color FROM cars
---     WHERE  color = 'red'
---     AND brand != 'Ferrari'
---     AND sold IS FALSE;
+SELECT brand, model, color FROM cars
+    WHERE  color = 'red'
+    AND brand != 'Ferrari'
+    AND sold IS FALSE;
 
 
--- SELECT brand, model, color FROM cars
---     WHERE color NOT IN ('red', 'blue', 'white')
---     AND brand NOT IN ('Aston Martin', 'Bentley', 'Jaguar')
---     AND sold IS FALSE;
+SELECT brand, model, color FROM cars
+    WHERE color NOT IN ('red', 'blue', 'white')
+    AND brand NOT IN ('Aston Martin', 'Bentley', 'Jaguar')
+    AND sold IS FALSE;
 
 SELECT brand, model, year, sold FROM cars
     WHERE ((
@@ -330,6 +350,8 @@ SELECT brand, model, year, sold FROM cars
 		and the condition is 3 or higher
 		and sold is false
 */
+
+
 /*
 	Select brand, model, price and sold from cars
 		filter out any cars which are sold
@@ -337,16 +359,6 @@ SELECT brand, model, year, sold FROM cars
 		or the price is less than $50000
 */
 
-/* 
--- SELECT brand, model, condition, year FROM cars
---     WHERE year IN (1961, 1963, 1965, 1967, 1969)
---     AND condition >= 3 
---     AND sold IS false;
-
-SELECT brand, model, price, sold FROM cars
-    WHERE sold IS  FALSE
-    AND (brand NOT IN ('Ford', 'Triumph', 'Chevrolet', 'Dodge')
-    OR price < 50000); */
 
 
 /* Lesson 11: OR */
@@ -372,13 +384,17 @@ OR brand = 'Porsche';
 
 
 /* Lesson 10: BETWEEN */
+/* 
+In BETWEEN Operator both value around AND operator are "Inclusive"
+ */
 /*
 Select cars made between 1980 and 1989
     show the brand, model, year and price
 
-SELECT brand, model, year, price FROM cars
-    WHERE year >= 1980
-    AND year < 1990;
+*/
+
+
+/*
 
 Select brand, model, condition, color and price from cars
     where the price is between $20,000 and $60,000
@@ -386,11 +402,8 @@ Select brand, model, condition, color and price from cars
     and the color contains red
 
 */
-/* 
-SELECT brand, model, condition, color, price FROM cars
-    WHERE price BETWEEN 20000 AND 60000
-    AND condition BETWEEN 1 AND 3
-    AND color LIKE '%red%'; */
+
+
 
 /* Lesson 9: AND */
 /*
@@ -399,11 +412,11 @@ SELECT brand, model, condition, color, price FROM cars
 		and the year is before 1970
 		and the price is below 100,000
 */
-/* SELECT brand, model, year, condition, price FROM cars
-    WHERE condition >= 3 
-    AND year < 1970
-    AND price < 100000;
- */
+-- SELECT brand, year, model, condition, price FROM cars
+--     WHERE condition > 3
+--     AND year < 1970
+--     AND price < 100000;
+
 /* Lesson 8: NOT and LIKE */
 /* 
 % => any number of any character

@@ -13,7 +13,7 @@
 
 
 /* Lesson 21: Manipulating data */
-/* 
+
 import { PGlite } from '@electric-sql/pglite';
 import fs from 'fs';
 
@@ -78,7 +78,7 @@ import fs from 'fs';
 `);
 
   // Load the SQL file
-  const query = fs.readFileSync('answer.sql', 'utf8');
+  const query = fs.readFileSync('query.sql', 'utf8');
 
 
 
@@ -91,9 +91,8 @@ import fs from 'fs';
 
   console.clear();
   console.table(response.rows);
-  console.log(response.rows)
 })();
- */
+
 
 /* Lesson 20: Challenges 2 */
 
@@ -252,7 +251,7 @@ Runner
 When we save our project, index.js is run. This creates our query 
 and logs the output.
 */
-
+/* 
 import { PGlite } from '@electric-sql/pglite';
 import fs from 'fs';
 
@@ -316,7 +315,7 @@ import fs from 'fs';
 `);
 
   // Load the SQL file
-  const query = fs.readFileSync('answer.sql', 'utf8');
+  const query = fs.readFileSync('query.sql', 'utf8');
   
   // Executing simple queries for sections 1 - 3
   const response = await db.query(query);
@@ -324,7 +323,7 @@ import fs from 'fs';
   console.clear();
   console.table(response.rows);
 })();
-
+ */
 
 /* 
 IIFE : Immediately Invoked Function Expression

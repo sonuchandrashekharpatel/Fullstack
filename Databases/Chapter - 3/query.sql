@@ -72,7 +72,7 @@ SELECT
 	Group by dealership city and state
 	Order by the car_count
 */
-SELECT 
+/* SELECT 
 	city, 
 	state,
 	COUNT(cars.id) AS car_count
@@ -82,7 +82,7 @@ SELECT
 
 	WHERE sold IS NOT TRUE
 	GROUP BY city, state
-	ORDER BY car_count;
+	ORDER BY car_count; */
 
 /* 
 
@@ -137,24 +137,29 @@ Table: dealerships
 */
 
 /* Lesson 8: Full join, inner join and drop */
--- SELECT * FROM dealerships
+-- SELECT * FROM staff
 
 /* 
 
 Show me all the on data on our staff and our dealerships */
+/*
+	Select name, role from staff and city, state from dealerships
+	Join the staff table to dealerships using full join
+		match the staff.dealership_id to dealerships.id
+*/
 
--- SELECT name, role, city, state FROM staff FULL JOIN dealerships ON dealership_id = dealerships.id;
-
--- SELECT * FROM staff;
+-- SELECT name, role, city, state 
+-- 	FROM staff S
+-- 	FULL JOIN dealerships D  ON S.dealership_id = D.id;
 
 /*
 	Select name, role, sold_price from staff
 	Inner join with sold_cars
 		matching seller with staff.id	
 */
-
--- SELECT name, role, sold_price 
--- FROM staff AS S INNER JOIN sold_cars AS SC ON S.id = SC.seller;
+/* SELECT name, role, sold_price FROM staff S 
+	INNER JOIN sold_cars SC ON SC.seller = S.id
+	ORDER BY sold_price DESC; */
 
 /*
 	Use full join to show the name, role and sold_price
@@ -163,17 +168,13 @@ Show me all the on data on our staff and our dealerships */
 		matching seller with staff.id	
 */
 
--- SELECT 
--- 	name, 
--- 	role, 
--- 	sold_price
--- FROM 
--- 	staff AS s FULL JOIN sold_cars AS sc 
--- 	ON s.id = seller;
+SELECT name, role, sold_price FROM staff S
+	FULL JOIN sold_cars SC ON SC.seller = S.id;
 
+
+-- SELECT * FROM staff;
 
 /* Lesson 6: Left and Right Join */
-
 
 /*
 	Select the brand, model, price, sold, sold_price columns
@@ -182,8 +183,6 @@ Show me all the on data on our staff and our dealerships */
 		matching sold_cars.cars_id to cars.id
 */
 
--- SELECT brand, model, price, sold, sold_price
--- FROM sold_cars AS SC LEFT JOIN cars AS C ON SC.cars_id = C.id
 
 /*
 	Select the brand, model, price, sold, sold_price columns
@@ -191,9 +190,8 @@ Show me all the on data on our staff and our dealerships */
 	Right join with cars
 		matching sold_cars.cars_id to cars.id
 */
-
--- SELECT brand, model, price, sold, sold_price
--- FROM sold_cars AS SC RIGHT JOIN cars AS C ON SC.cars_id = C.id
+-- SELECT brand, model, price sold, sold_price FROM sold_cars SC
+-- 	RIGHT JOIN cars C ON SC.cars_id = C.id;
 
 /*
 	Select name, role, city, state
@@ -201,11 +199,7 @@ Show me all the on data on our staff and our dealerships */
 	Left join with the dealerships table where the dealership_id in staff
 			matches with the id in dealerships
 */
-/* 
-SELECT name, role, city, state
-	FROM staff AS S LEFT JOIN dealerships AS D 
-	ON S.dealership_id = D.id;
- */
+
 
 /*
 	Select name, role, city, state
@@ -214,7 +208,17 @@ SELECT name, role, city, state
 			matches with the id in dealerships
 */
 
-/* 
-SELECT name, role, city, state
-	FROM staff AS S RIGHT JOIN dealerships AS D 
-	ON S.dealership_id = D.id; */
+
+
+/* Lesson 5: Alter Table */
+-- SELECT * FROM cars;
+
+/* Lesson 4: Populating Tables */
+-- SELECT * FROM dealerships
+-- SELECT * FROM staff
+
+
+/* Lesson 3: Creating Tables */
+-- SELECT * FROM dealerships
+-- SELECT * FROM staff 
+-- SELECT * FROM sold_cars

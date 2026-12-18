@@ -604,14 +604,15 @@ e.g. '_-Type'
 	Select the brand, model, color and year
 		find any car where the color includes 'green'
 */
-SELECT brand, year, model, color FROM cars
-	WHERE color LIKE '%green%';
+-- SELECT brand, year, model, color FROM cars
+-- 	WHERE color LIKE '%green%';
 
 /*
 	Select the brand, model, color and year
 		find any car where the not color includes 'green'
 */
-SELECT brand, model, color
+-- SELECT brand, model, color FROM cars 
+-- 	WHERE color NOT LIKE '%green%';
 
 
 /*

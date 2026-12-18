@@ -61,11 +61,10 @@ Create the staff table
 CREATE TABLE IF NOT EXISTS staff (
     id SERIAL PRIMARY KEY,
     dealership_id INTEGER NOT NULL,
+    FOREIGN KEY (dealership_id) REFERENCES dealerships(id),
     name TEXT NOT NULL,
-    role TEXT NOT NULL,
-    FOREIGN KEY (dealership_id) REFERENCES dealerships(id)
+    role TEXT NOT NULL
 );
-
 
 /*
 Create the sold_cars table
