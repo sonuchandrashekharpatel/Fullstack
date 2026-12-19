@@ -1,3 +1,101 @@
+
+/* Lesson 10: Joining Multiple Tables */
+
+/*
+	List:
+		- the brand and model of cars
+		- include the name of the seller,
+		- the city they work in
+		- the date of the sale
+	
+	Format the sold_date as DD-MM-YYYY using TO_CHAR()
+	
+	Use sold_cars as the left table and join other tables
+		show sold_cars when we have no record of the seller
+*/
+/* SELECT
+	C.brand,
+	C.model,
+	S.name AS seller_name,
+	D.city,
+	TO_CHAR(SC.sold_date, 'DD-MM-YYYY') AS date_of_sale
+FROM sold_cars SC
+	LEFT JOIN staff S ON SC.seller = S.id
+	LEFT JOIN cars C ON SC.cars_id = C.id
+	LEFT JOIN dealerships D ON C.dealership_id = D.id;  */
+
+/*
+	⚠️ This question is a bit of misleading.
+
+	Select the name, role and city from sold_cars
+	
+	Join with the staff and dealerships tables
+		use appropriate joins to show staff who have no dealership_id
+		
+	Include a where clause to find
+		- null values in sold_cars
+		- staff who have the role 'Salesperson'
+
+IT SHOULD BE LIKE THIS: 
+
+	Select the name, role and city from sold_cars
+	
+	Join with the staff and dealerships tables
+		use appropriate joins to show staff who haven't made sale yet
+		
+	Include a where clause to find
+		- null values in sold_cars
+		- staff who have the role 'Salesperson'
+*/
+-- Answer of first one is:
+/* SELECT 
+	name, 
+	role, 
+	city 
+FROM sold_cars SC
+	FULL JOIN staff S ON SC.seller = S.id
+	LEFT JOIN dealerships D ON D.id = S.dealership_id
+	WHERE D.id IS NULL 
+	AND SC.id IS NULL 
+	AND S.role = 'Salesperson'; */
+
+-- Answer to second one is:
+/* 
+SELECT
+	name,
+	role,
+	city
+FROM sold_cars SC
+	FULL JOIN staff S ON SC.seller = S.id
+	LEFT JOIN dealerships D ON S.dealership_id = D.id
+	WHERE SC.id IS NULL 
+	AND S.role = 'Salesperson'
+ */
+
+/*
+	Show the city and state of dealerships
+		with a count of the cars sold
+		aliased as cars_sold
+		
+	Select from sold_cars
+		join with the relevant tables
+		
+	Include dealerships which have no sold cars
+	
+	Order the count in descending order
+		
+	Hint: you may need to join using a table not included in our columns
+*/
+/*  */
+SELECT
+	city,
+	state,
+	COUNT(SC.id) AS cars_sold
+FROM sold_cars SC 
+	LEFT JOIN cars C ON C.id = SC.cars_id
+	RIGHT JOIN dealerships D ON D.id = C.dealership_id
+	GROUP BY city, state
+	ORDER BY cars_sold DESC;
 /* Lesson 9: Aggregates */
 /*
 	Select the city and average car price
@@ -8,6 +106,8 @@
 	Group by dealership city and state
 */
 -- Solution 1:
+
+
 /* SELECT 
 	city,
 	FLOOR(AVG(price)) AS avg_price
@@ -58,7 +158,8 @@ SELECT
 	GROUP BY name, role
 	Order BY total_sales DESC;
 
- */
+*/
+
 /*
 	Select the city, state and
 		count the total number of cars in each dealership
@@ -72,6 +173,7 @@ SELECT
 	Group by dealership city and state
 	Order by the car_count
 */
+
 /* SELECT 
 	city, 
 	state,
@@ -168,8 +270,8 @@ Show me all the on data on our staff and our dealerships */
 		matching seller with staff.id	
 */
 
-SELECT name, role, sold_price FROM staff S
-	FULL JOIN sold_cars SC ON SC.seller = S.id;
+/* SELECT name, role, sold_price FROM staff S
+	FULL JOIN sold_cars SC ON SC.seller = S.id; */
 
 
 -- SELECT * FROM staff;
