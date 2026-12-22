@@ -1,0 +1,308 @@
+/* Chapter - 1: Static Pages */
+
+/* Lesson 27: Solo Project - Business Card */
+
+
+/* Lesson 26: Section 1 Recap */
+
+
+/* Lesson 25: ReactFacts Project - Add Background Image */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #282D35;
+    color: white;
+}
+
+header {
+    background: #21222A;
+    padding: 1em;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.title {
+    color: #61DAFB;
+    letter-spacing: -5%;
+}
+
+.logo {
+    width: 30px;
+}
+
+main {
+    margin: 2.5em 1.5em;
+    background: url("images/react-logo-half.png");
+    background-repeat: no-repeat;
+    background-position: 100% 65%;
+
+
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+li {
+    line-height: 250%;
+}
+
+li::marker {
+    color: #61DAFB;
+    font-size: 1.5rem;
+}
+
+
+
+/* Lesson 24: ReactFacts Project - Coloring the Bullets */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #282D35;
+    color: white;
+}
+
+header {
+    background: #21222A;
+    padding: 1em;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.title {
+    color: #61DAFB;
+    letter-spacing: -5%;
+}
+
+.logo {
+    width: 30px;
+}
+
+main {
+    margin: 2.5em 1.5em;
+
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+li {
+    line-height: 250%;
+}
+
+li::marker {
+    color: #61DAFB;
+    font-size: 1.5rem;
+}
+
+
+/* Lesson 23: ReactFacts Project - Main Content Section */
+/* body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #282D35;
+    color: white;
+}
+
+header {
+    background: #21222A;
+    padding: 1em;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.title {
+    color: #61DAFB;
+    letter-spacing: -5%;
+}
+
+.logo {
+    width: 30px;
+}
+
+main {
+    margin: 2.5em 1.5em;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+li {
+    line-height: 250%;
+}
+
+li::marker {
+    color: #61DAFB;
+    font-size: 1.5rem;
+}
+ */
+/* Lesson 22: ReactFacts Project - Navbar & Styling */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #282D35;
+    color: white;
+}
+
+header {
+    background: #21222A;
+    padding: 1em;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.title {
+    color: #61DAFB;
+    letter-spacing: -5%;
+}
+
+.logo {
+    width: 30px;
+}
+
+main {
+    margin: 2.5em 1.5em;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+li {
+    line-height: 250%;
+}
+
+
+
+/* Lesson 21: Initial Project Setup */
+
+
+/* Lesson 20: Make Mental Outline of Project */
+
+
+/* Lesson 19: Organizing Components */
+
+
+/* Lesson 18: Styling with Classes */
+
+
+/* Lesson 17: Custom Components - Parent/Child Components */
+
+
+/* Lesson 16: Fragments */
+
+
+/* Lesson 15: Custom Components Quiz */
+
+
+/* Lesson 14: Custom Components Challenge Part 2 */
+
+
+/* Lesson 13: Custom Components */
+
+
+/* Lesson 12: Pop quiz */
+
+
+/* Lesson 11: ReactFacts Project - Markup */
+/* 
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #27292c;
+    color: white;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+main {
+    padding: 1em;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 2px black;
+    padding: 1em;
+    margin: 0;
+    
+}
+
+.logo {
+    width: 55px;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 1em;
+}
+
+
+footer {
+    background: black;
+    width: 100%;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+}
+ */
+
+/* Lesson 10: Random housekeeping */
+
+
+/* Lesson 9: Why React? It's Declarative! */
+
+
+/* Lesson 8: Why React? It's Composable! */
+
+
+/* Lesson 7: JSX */
+
+
+/* Lesson 6: React.createElement() */
+
+
+/* Lesson 5: Libraries/Frameworks */
+
+
+/* Lesson 4: Local Setup w/ Vite */
+
+
+/* Lesson 3: First React Challenge */
+
+
+/* Lesson 2: First React Code 🎉 */
+/* 
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #27292c;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 40px;
+} */

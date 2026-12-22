@@ -9,8 +9,8 @@ Learn React:
     6. Assembly Endgame
 
 2. Solo Project
-    1. 
-    2. 
+    1. Business Card
+    2. Quiz App
 
 How to get the most from this course
 
