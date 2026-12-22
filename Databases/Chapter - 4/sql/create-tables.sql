@@ -9,7 +9,6 @@
   * color TEXT,
   * condition INTEGER,
   * sold BOOLEAN
- 
  */
  
  CREATE TABLE IF NOT EXISTS cars (

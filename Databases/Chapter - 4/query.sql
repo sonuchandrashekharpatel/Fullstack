@@ -4,15 +4,79 @@
 
 
 /* Lesson 9: Section 3 Recap */
+/* 
+Recap:
 
+    ANY: To select records where we find a single match
+    ALL: To select records Where all records match
+    EXISTS: To select records where a record is present
+    CASE: For conditional SQL logic
+*/
 
 /* Lesson 8: CASE challenges */
+/*
+	Select the city and a count of sales of a dealership
+	Categorise the dealership's performance:
+		* If the count of sales >= 10 output 'Outperforming'
+		* If the count of sales >= 5 output 'Meeting targets'
+		* If the count of sales >= 1 output 'Underperforming'
+		* Otherwise, output 'No sales'
+	
+	Order by total sales in descending order
+*/
 
+/* 
+SELECT
+    D.city,
+    COUNT(SC.id) AS total_sales,
+    CASE
+        WHEN COUNT(SC.id) >= 10 THEN 'Outperforming'
+        WHEN COUNT(SC.id) >= 5 THEN 'Meeting targets'
+        WHEN COUNT(SC.id) >= 1 THEN 'Underperforming'
+        ELSE 'No sales'
+    END AS performance_label
+FROM sold_cars SC
+    JOIN staff S ON S.id = SC.seller
+    FULL JOIN dealerships D ON D.id = S.dealership_id
+    GROUP BY D.city
+    ORDER BY total_sales DESC;
+ */
+
+/*
+	Group sales into quarters as 'Q1', 'Q2', 'Q3' and 'Q4'
+	Output the quarter with the total sales for that quarter
+	
+	For this challenge, use EXTRACT() to get the Month from sold_date
+		e.g. EXTRACT(MONTH FROM sold_date)
+	Use this to define the quarter in your CASE statement
+*/
+
+SELECT CASE
+    WHEN EXTRACT(MONTH FROM sold_date) <= 3 THEN 'Q1'
+    WHEN EXTRACT(MONTH FROM sold_date) <= 6 THEN 'Q2'
+    WHEN EXTRACT(MONTH FROM sold_date) <= 9 THEN 'Q3'
+    WHEN EXTRACT(MONTH FROM sold_date) <= 12 THEN 'Q4'
+END AS quarter,
+    COUNT(id) AS total_sales
+FROM sold_cars
+    GROUP BY quarter;
+    
 
 /* Lesson 7: CASE in UPDATE */
+/* 
+SELECT brand, model, price FROM cars 
+    WHERE brand = 'Aston Martin'
+    ORDER BY id; */
 
+/* 
+SELECT brand, model, city, dealership_id AS d_id, price, sold
+    FROM cars C
+    INNER JOIN dealerships D ON C.dealership_id = D.id
+    ORDER BY sold, city, brand, model;
+ */
 
 /* Lesson 6: CASE in WHERE */
+
 /*
 	Select brand, model, condition, year and price from cars
 	Only select cars which have not been sold, and:
@@ -23,6 +87,7 @@
 		* and any other cars (ELSE TRUE)
 	Order by year then condition
 */
+
 /* 
 SELECT brand, model, condition, year, price
     FROM cars 
@@ -46,6 +111,7 @@ SELECT brand, model, condition, year, price
 	Order by condition
 */
 
+/* 
 SELECT brand, model, condition, price
     FROM cars
     WHERE sold IS FALSE
@@ -56,7 +122,7 @@ SELECT brand, model, condition, price
         ELSE TRUE
     END
     ORDER BY condition;
-
+*/
 
 
 /* Lesson 5: CASE in SELECT */
