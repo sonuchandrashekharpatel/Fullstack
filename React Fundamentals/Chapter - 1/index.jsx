@@ -54,7 +54,7 @@ Challenge: Project setup
   works if you haven't done it before.
 */
 
-/* 
+
 import { createRoot } from 'react-dom/client'
 import { App } from './App.jsx'
 
@@ -63,7 +63,9 @@ const root = createRoot(document.getElementById("root"))
 root.render(
     <App />
 )
-*/
+
+
+
 
 /* Lesson 20: Make Mental Outline of Project 👻*/
 /* 
@@ -88,6 +90,7 @@ root.render(
  * Challenge: move the MainContent and Footer components to their own
  * separate files.
 */
+
 /* 
 import { createRoot } from 'react-dom/client'
 import { Header } from './Header.jsx'
@@ -118,6 +121,7 @@ root.render(
  * - Add a `nav` > `ul` > `li` (x3). The 3 items should say:
  *   "Pricing", "About", and "Contact"
 */
+
 /**
  * Challenge:
  * 
@@ -127,6 +131,7 @@ root.render(
  * NOTE: for practice's sake, don't select any
  * elements, but use classes for all styling.
  */
+
 /* 
 import { createRoot } from 'react-dom/client'
 
@@ -187,6 +192,7 @@ root.render(
 )
 */
 
+
 /* Lesson 17: Custom Components - Parent/Child Components 👻👻*/
 /** 
  * Mini Challenge:
@@ -197,6 +203,7 @@ root.render(
  * Then render an instance of the Header component inside
  * the Page component where the `header` used to be.
 */
+
 /** 
  * Challenge: 
  * Move the `main` element into its own component called "MainContent" 
@@ -255,6 +262,7 @@ root.render(
     <Page />
 )
  */
+
 
 /* Lesson 16: Fragments */
 /* 
@@ -333,6 +341,7 @@ root.render(Header())
 
 Ans. Component in the render function should used like HTML element not like function calling.
 */
+
 
 /* Lesson 14: Custom Components Challenge Part 2 👻*/
 /**
@@ -487,7 +496,8 @@ Hints:
   element
 * You can also set the `width` attribute of the image element
   just like in HTML. In the slide, I have it set to 40px
- */
+
+*/
 
 /* 
 import { createRoot } from "react-dom/client"
@@ -528,7 +538,6 @@ root.render(<h1>Hello, React!</h1>)
  */
 
 /* Lesson 9: Why React? It's Declarative! */
-
 /*
 Why react?
   . It's Composable!
@@ -557,6 +566,7 @@ root.render(
     <h1 className="header">Hello, React!</h1>
 )
  */
+
 /* 
 Challenge - recreate the above line of code in vanilla JS by creating and
 appending an h1 to our div#root (without using innerHTML).
@@ -569,6 +579,7 @@ appending an h1 to our div#root (without using innerHTML).
 Don't use innerHTML to accomplish any of this.
     
 */
+
 /* 
 const h1 = document.createElement("h1")
 
@@ -577,7 +588,7 @@ h1.textContent = "This is h1"
 h1.className = "header"
 
 document.getElementById("root").appendChild(h1)
- */
+*/
 
 
 /* Lesson 8: Why React? It's Composable! */
@@ -588,7 +599,22 @@ Why react?
         web" that can be  combined in various ways to create complex systems.
 */
 
+/**
+ * Challenge:
+ * Create your very first custom React component!
+ * Call it "MainContent", and have it return a simple
+ * h1 element that says "React is great!"
+ * 
+ * Afterward, render it on the line below MyAwesomeNavbar
+ */
+
 /* 
+function MainContent() {
+    return (
+        <h1>React is great!</h1>
+    )
+}
+
 import { createRoot } from "react-dom/client"
 const root = createRoot(document.getElementById("root"))
 
@@ -631,22 +657,15 @@ function MyAwesomeNavbar() {
 }
 
 
-function MainContent () {
-  return (
-    <h1>React is great!</h1>
-  )
-}
-
 root.render(
     <div>
         <MyAwesomeNavbar />
-        <MainContent />
-        
+        <MainContent />        
     </div>
 )
  */
-/* Lesson 7: JSX */
 
+/* Lesson 7: JSX */
 /* 
 import { createRoot } from "react-dom/client"
 import { createElement } from 'react'

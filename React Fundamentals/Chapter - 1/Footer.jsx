@@ -1,3 +1,4 @@
+/* Lesson 19: Organizing Components 👻👻*/
 export function Footer() {
     return  (
         <footer>

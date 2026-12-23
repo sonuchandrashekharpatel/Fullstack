@@ -7,6 +7,7 @@
 
 
 /* Lesson 25: ReactFacts Project - Add Background Image */
+
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
@@ -14,15 +15,13 @@ body {
     color: white;
 }
 
-header {
-    background: #21222A;
-    padding: 1em;
-}
-
 nav {
+    padding-left: 2em;
     display: flex;
     align-items: center;
     gap: 1em;
+    background-color: #21222A;
+    box-shadow: 0 2px 5px black;
 }
 
 .title {
@@ -31,24 +30,30 @@ nav {
 }
 
 .logo {
-    width: 30px;
+    margin-top: 10px;
+    width: 50px;
 }
 
 main {
     margin: 2.5em 1.5em;
     background: url("images/react-logo-half.png");
     background-repeat: no-repeat;
-    background-position: 100% 65%;
-
-
+    background-position: 100% 120%;
+    padding-left: 2em;
+    text-align: left;
 }
 
 h1 {
     font-size: 2.5rem;
 }
 
+ul {
+    padding-left: 5em;
+}
+
 li {
-    line-height: 250%;
+    line-height: 300%;
+    letter-spacing: 1px;
 }
 
 li::marker {
@@ -57,8 +62,8 @@ li::marker {
 }
 
 
-
 /* Lesson 24: ReactFacts Project - Coloring the Bullets */
+/*
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
@@ -103,7 +108,7 @@ li::marker {
     color: #61DAFB;
     font-size: 1.5rem;
 }
-
+ */
 
 /* Lesson 23: ReactFacts Project - Main Content Section */
 /* body {
@@ -151,7 +156,7 @@ li::marker {
 }
  */
 /* Lesson 22: ReactFacts Project - Navbar & Styling */
-body {
+/* body {
     margin: 0;
     font-family: 'Inter', sans-serif;
     background: #282D35;
@@ -189,7 +194,7 @@ h1 {
 li {
     line-height: 250%;
 }
-
+ */
 
 
 /* Lesson 21: Initial Project Setup */
@@ -202,7 +207,42 @@ li {
 
 
 /* Lesson 18: Styling with Classes */
+/* 
+* {
+    box-sizing: border-box;
+}
 
+body {
+    padding: 20px;
+    font-family: Arial, helvetica, sans-serif;
+    background: #27292c;
+    color: white;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    width: 55px;
+}
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 1em;
+}
+
+.nav-list-items {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+h1 {
+    margin-top: 30px;
+}
+ */
 
 /* Lesson 17: Custom Components - Parent/Child Components */
 
@@ -278,6 +318,16 @@ footer {
 
 /* Lesson 8: Why React? It's Composable! */
 
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #27292c;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 40px;
+}
 
 /* Lesson 7: JSX */
 

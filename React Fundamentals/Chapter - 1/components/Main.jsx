@@ -23,3 +23,20 @@ export function Main(){
         </main>
     )
 }
+
+
+/* Lesson 22: ReactFacts Project - Navbar & Styling 👻*/
+/* 
+export function Main() {
+    return (
+        <h1>Main goes here</h1>
+    )
+}
+ */
+/* Lesson 21: Initial Project Setup 👻*/
+
+/* export function Main() {
+    return (
+        <h1>Main goes here</h1>
+    )
+} */
