@@ -1,0 +1,364 @@
+/* Chapter - 2: Data-Driven React */
+
+/* Lesson 1: Section 2 Intro */
+
+
+/* Lesson 2: Travel Journal - Header 👻*/
+/* body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+}
+
+header {
+    background: #F55A5A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 1em;
+    gap: 0.5em;
+}
+
+.logo {
+    width: 24px;
+}
+
+.title {
+    letter-spacing: -7.5%;
+}
+
+article.journal-entry {
+    padding: 2em;
+    display: flex;
+    gap: 2em;
+}
+
+.main-image {
+    width: 125px;
+    height: 168px;
+    border-radius: 5px;
+}
+
+
+.info-container {
+    padding: 1em 0;
+}
+
+.info-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5em;
+}
+
+.marker {
+    width: 15px;
+}
+
+.country {
+    margin: 0 1.5em 0 0.5em;
+}
+
+.location {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.date {
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.description {
+    margin-top: 0.5em;
+}
+ */
+
+/* Lesson 3: Travel Journal - Entry Component 👻*/
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Inter, sans-serif;
+    color: #2B283A;
+
+}
+
+header {
+    background-color: #F55A5A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    color: white;
+    padding: 1em;
+}
+
+.logo{
+    width: 40px;
+}
+
+.title {
+    letter-spacing: -5%;
+    font-weight: 500;
+}
+
+article.journal-entry {
+    width: 600px;
+    margin: 0 3em;
+    padding: 2.5em;
+    display: flex;
+    gap: 1.5em;
+}
+
+.main-image-container {
+    width: 125px;
+    height: 168px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-radius: 5px;
+}
+
+.main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info-container {
+    padding: 1em;
+}
+
+.marker {
+    width: 8px;
+    margin-right: 0.5em;
+}
+
+.country, .location, .trip-dates, .entry-text {
+    font-weight: 400;
+    font-size: .75rem;
+
+}
+.info-container .country {
+    text-transform: uppercase;
+    margin-right: 0.5em;
+    letter-spacing: 17%;
+}
+
+.location {
+    color: #918E9B;
+}
+
+.entry-title {
+    font-size: 1.6rem;
+    margin: 0.2em 0 0.4em;
+}
+
+.trip-dates {
+    font-weight: 700;
+}
+
+.entry-text {
+    line-height: 150%;
+}
+
+
+
+/* Lesson 4: Problem - Not reusable */
+
+
+/* Lesson 5: Props Part 1: Understanding the Concept 👻👻*/
+
+
+/* Lesson 6: Props Part 2: Reusable Components */
+
+/* Lesson 7: Aside: JS inside JSX 👻👻*/
+/* 
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #27292c;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 40px;
+} */
+
+/* Lesson 8: Props part 3: Create a contact component 👻*/
+/* 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    background-color: whitesmoke;
+}
+
+.contacts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.contact-card {
+    flex-basis: 225px;
+    box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    padding: 13px;
+    padding-bottom: 20px;
+    background-color: white;
+}
+
+.contact-card > img {
+    width: 100%;
+    height: auto;
+    align-self: center;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.contact-card > h3 {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.info-group {
+    display: flex;
+    align-items: center;
+}
+
+.info-group > img {
+    height: 11px;
+    margin-right: 8px;
+}
+
+.info-group > p {
+    margin-block: 3px;
+    font-size: 12px;
+    color: #2B283A;
+}
+ */
+
+ /* Lesson 9: Props part 4: Passing data into a component 👻*/
+
+
+/* Lesson 10: Props part 5: Receiving props in a component 👻*/
+
+
+/* Lesson 11: Prop quiz! (Get it?? 😆) 👻*/
+
+
+
+/* Lesson 12: Destructuring props */
+
+
+/* Lesson 13: Props practice 👻*/
+
+
+/* Lesson 14: Non-string props 👻*/
+
+
+/* Lesson 15: Importing static assets */
+
+
+/* Lesson 16: Pass props to Entry component 👻*/
+/* body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+}
+
+header {
+    background: #F55A5A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 1em;
+    gap: 0.5em;
+}
+
+.logo {
+    width: 24px;
+}
+
+.title {
+    letter-spacing: -7.5%;
+}
+
+article.journal-entry {
+    padding: 2em;
+    display: flex;
+    gap: 2em;
+}
+
+.main-image {
+    width: 125px;
+    height: 168px;
+    border-radius: 5px;
+}
+
+
+.info-container {
+    padding: 1em 0;
+}
+
+.info-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5em;
+}
+
+.marker {
+    width: 15px;
+}
+
+.country {
+    margin: 0 1.5em 0 0.5em;
+}
+
+.location {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.date {
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.description {
+    margin-top: 0.5em;
+}
+ */
+/* Lesson 17: Review - array .map() 👻👻👻*/
+
+
+/* Lesson 18: React can render arrays 👻*/
+
+
+/* Lesson 19: Mapping components 👻*/
+
+
+/* Lesson 20: Map quiz! 👻*/
+
+
+/* Lesson 21: Travel Journal: Map Entry components 👻*/
+
+
+/* Lesson 22: Travel Journal: key prop */
+
+
+/* Lesson 23: Travel Journal: Pass object as props 👻*/
+
+
+/* Lesson 24: Travel Journal: Spread object as props */
+
+
+/* Lesson 25: Section 2 Recap */
