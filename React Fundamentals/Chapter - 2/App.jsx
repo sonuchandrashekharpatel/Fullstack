@@ -122,7 +122,6 @@ export default function App() {
 
     const ninjaTurtles = ["Donatello", "Michaelangelo", "Rafael", "Leonardo"]
 
-    const jsx = ninjaTurtles.map(character => <h2>{character}</h2>)
 
     return (
         <main>
@@ -133,7 +132,6 @@ export default function App() {
 } */
 
 /* Lesson 16: Pass props to Entry component 👻*/
-/*  */
 /* 
 import { Header } from './components/Header.jsx'
 import { Entry } from './components/Entry.jsx'
@@ -153,6 +151,29 @@ export default function App() {
         </>
     )
 } */
+
+import Header from "./components/Header.jsx"
+import Entry from "./components/Entry.jsx"
+
+export default function App() {
+    return (
+        <>
+            <Header />
+            <Entry
+                img={{ 
+                    src: 'https://scrimba.com/links/travel-journal-japan-image-url',
+                    alt: 'Mount Fuji'
+                }}
+                title='Mount Fuji'
+                country='Japan'
+                googleMapLink='https://www.google.com/maps/place/Mount+Fuji/@35.3606421,138.7170637,15z/data=!3m1!4b1!4m6!3m5!1s0x6019629a42fdc899:0xa6a1fcc916f3a4df!8m2!3d35.3606255!4d138.7273634!16zL20vMGNrczA?entry=ttu'
+                dates='12 Jan, 2021 - 24 Jan, 2021'
+                text='Mount Fuji is the tallest mountain in Japan, standing at 3,776 meters (12,380 feet). Mount Fuji is the single most popular tourist site in Japan, for both Japanese and foreign tourists.'
+            />
+        </>
+    )
+}
+
 
 /* Lesson 14: Non-string props 👻*/
 
@@ -218,6 +239,7 @@ export default function App() {
 
 /* 
 import Joke from "./components/Joke"
+
 export default function App() {
     return (
         <>
@@ -297,7 +319,7 @@ function App() {
 export default App
  */
 /* Lesson 3: Travel Journal - Entry Component 👻*/
-
+/* 
 import Header from "./components/Header.jsx"
 import Entry from "./components/Entry.jsx"
 
@@ -309,7 +331,7 @@ export default function App() {
         </>
     )
 }
-
+ */
 /* Lesson 2: Travel Journal - Header 👻*/
 /* 
 

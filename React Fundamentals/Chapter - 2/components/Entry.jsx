@@ -55,6 +55,7 @@ export function Entry(props) {
     )
 }
  */
+/* Lesson 16: Pass props to Entry component 👻*/
 
 /* 
 export function Entry(props) {
@@ -81,6 +82,43 @@ export function Entry(props) {
         </article>
     )
 } */
+
+export default function Entry({img, title, country, googleMapLink, dates, text}) {
+    return (
+        <article className='journal-entry'>
+            <div className="main-image-container">
+                <img 
+                    className="main-image" 
+                    src={img.src}
+                    alt={img.alt}
+                />
+            </div>
+
+            <div className='info-container'>
+                <img 
+                    className='marker'
+                    src="images/marker.png" 
+                    alt="Location Marker"
+                />
+
+                <span className='country'>Japan</span>
+
+                <a 
+                    className='location'
+                    href={googleMapLink}
+                    target='_blank'
+                >
+                    View on Google Maps
+                </a>
+
+                <h2 className='entry-title'>{title}</h2>
+
+                <p className='trip-dates'>{dates}</p>
+                <p className='entry-text'>{text}</p>
+            </div>
+        </article>
+    )
+}
 /* Lesson 3: Travel Journal - Entry Component 👻*/
 /**
  * Challenge: Build out the Entry component and render 1 instance of it
@@ -110,7 +148,7 @@ Text:
 
  */
 
-export default function Entry() {
+/* export default function Entry() {
     return (
         <article className='journal-entry'>
             <div className="main-image-container">
@@ -144,4 +182,4 @@ export default function Entry() {
             </div>
         </article>
     )
-}
+} */
