@@ -83,7 +83,7 @@ export function Entry(props) {
     )
 } */
 
-export default function Entry({img, title, country, googleMapLink, dates, text}) {
+export default function Entry({img, title, country, googleMapsLink, dates, text}) {
     return (
         <article className='journal-entry'>
             <div className="main-image-container">
@@ -101,11 +101,11 @@ export default function Entry({img, title, country, googleMapLink, dates, text})
                     alt="Location Marker"
                 />
 
-                <span className='country'>Japan</span>
+                <span className='country'>{country}</span>
 
                 <a 
                     className='location'
-                    href={googleMapLink}
+                    href={googleMapsLink}
                     target='_blank'
                 >
                     View on Google Maps
