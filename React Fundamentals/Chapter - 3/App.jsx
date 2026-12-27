@@ -28,6 +28,7 @@
 
 
 /* Lesson 51: Chef Claude challenge: refactor to separate components 👻👻*/
+/* 
 import Header from "./components/Header"
 import Main from './components/Main'
 
@@ -38,7 +39,7 @@ export default function App() {
             <Main />
         </>
     )
-}
+} */
 
 /* Lesson 50: Sound pads challenge part 4.3 - updating item in array 👻*/
 /**
@@ -667,6 +668,36 @@ export default function App() {
  */
 
 /* Lesson 17: Complex state: Arrays 👻👻👻*/
+import { useState } from 'react'
+
+export default function App() {
+  /**
+     * Challenge: Convert the code below to use an array
+     * held in state instead of a local variable. Initialize 
+     * the state array as an empty array
+     * 
+     * Don't worry about fixing `addFavoriteThing` quite yet.
+     */
+  const [myFavoriteThings, setMyFavoriteThings] = useState([])
+
+  const allFavoriteThings = ["💦🌹", "😺", "💡🫖", "🔥🧤", "🟤🎁", 
+  "🐴", "🍎🥧", "🚪🔔", "🛷🔔", "🥩🍝"]
+  const thingsElements = myFavoriteThings.map(thing => <p key={thing}>{thing}</p>)
+
+  function addFavoriteThing() {
+    // We'll work on this next, nothing to do here yet.
+    setMyFavoriteThings(prevFavThings => [...prevFavThings, allFavoriteThings[prevFavThings.length]])
+  }
+  
+  return (
+    <main>
+      <button onClick={addFavoriteThing}>Add item</button>
+      <section aria-live="polite">
+        {thingsElements}
+      </section>
+    </main>
+  )
+}
 /**
  * Challenge: Convert the code below to use an array
  * held in state instead of a local variable. Initialize 
@@ -710,6 +741,7 @@ export default function App() {
  */
 
 /* Lesson 16: Toggling state 👻*/
+
 /**
  * Challenge: 
  * - Initialize state for `isGoingOut` as a boolean
@@ -737,6 +769,7 @@ export default function App() {
  */
 
 /* Lesson 15: Ternary practice 👻👻*/
+
 /**
  * Challenge: Replace the if/else below with a ternary
  * to determine the text that should display on the page
@@ -810,6 +843,7 @@ export default function App() {
  */
 
 /* Lesson 12: State practice 👻👻👻👻*/
+
 /**
  * Challenge: 
  * Create state to track our count value (initial value is 0)
@@ -905,6 +939,8 @@ export default function App() {
 }
  */
 
+
+
 /* Lesson 9: useState 👻*/
 /* 
 import React from 'react'
@@ -938,6 +974,31 @@ export default function App() {
         <>
             <Header />
             <Main />
+        </>
+    )
+} */
+/* 
+import Header from "./components/Header.jsx"
+import Main from "./components/Main.jsx"
+
+export default function App() {
+    return (
+        <>
+            <Header />
+            <Main />
+        </>
+    )
+}
+ */
+/* Lesson 2: Chef Claude: Header 👻*/
+/* 
+import Header from "./components/Header.jsx"
+
+export default function App() {
+    return (
+        <>
+            <Header />
+            <h1>Hello World!</h1>
         </>
     )
 } */

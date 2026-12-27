@@ -58,13 +58,13 @@ What we've learned:
 
 
 /* Lesson 46: Sound pads challenge, part 2 👻*/
-import ReactDOM from 'react-dom/client';
+/* import ReactDOM from 'react-dom/client';
 import App from "./App"
 
 ReactDOM.
   createRoot(document.getElementById('root'))
   .render(<App />);
-
+ */
 /* Lesson 45: Dynamic styles 👻*/
 
 /* 
@@ -491,7 +491,7 @@ function App() {
 
   return (
     <section>
-      <h1>Signup form</h1>
+      <h1>Signup forkm</h1>
       <form action={signUp}>
 
         <label htmlFor="email">Email:</label>
@@ -713,13 +713,12 @@ parameter, which you can use to determine your new value of state.
 
 /* Lesson 9: useState 👻*/
 
-/* 
+import { createRoot } from "react-dom/client"
+import App from "./App.jsx"
 
-import ReactDOM from 'react-dom/client';
-import App from "./App"
+const root = createRoot(document.getElementById("root"))
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
- */
+root.render(<App />)
 
 /* Lesson 8: Props vs. State: State */
 
@@ -733,8 +732,9 @@ using state.
 
 1. 'Render':
     React runs your function and displays whatever get returned. 
-    The function will only be run again if(1) it recieves new props
-    from above, or(2) its internal state values change.
+    The function will only be run again if
+    (1) it recieves new props from above, 
+    (2) its internal state values change.
 
 2. setState
     Changing a local, non state variable dosen't cause React to 
@@ -823,6 +823,8 @@ function App() {
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
  */
 
+
+
 /* Lesson 4: Chef Claude: Project overview */
 
 
@@ -837,47 +839,50 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 */
 
 /* 
-import { createRoot } from 'react-dom/client';
-import App from "./App"
+  import { createRoot } from 'react-dom/client';
+  import App from "./App"
 
-createRoot(document.getElementById('root')).render(<App />);
- */
+  createRoot(document.getElementById('root')).render(<App />);
+*/
+
+
 
 /* Lesson 1: Section 3 Intro */
 
 /* 
-So far...
-1. Static Websites
-2. Reusable components
+  So far...
+  1. Static Websites
+  2. Reusable components
 
-Static web pages vs Dynamic web apps
+  Static web pages vs Dynamic web apps
 
-1. Read-on;y, no user driven changes to data
-2. Example:
-    . Blogs
-    . News
-    . Recipe
-    . etc.
+  A. Static Web pages
+    1. Read-on;y, no user driven changes to data
+    2. Example:
+      . Blogs
+      . News
+      . Recipe
+      . etc.
 
-Dynamic Web Apps
-1. Read-write: user has ability to change data
-2. Highly interactive
-3. Displays your data
-4. Examples:
-    . Bank Website
-    . Airbnb
-    . eCommerce sites
-    . etc.
+  Dynamic Web Apps
+  1. Read-write: user has ability to change data
+  2. Highly interactive
+  3. Displays your data
+  4. Examples:
+      . Bank Website
+      . Airbnb
+      . eCommerce sites
+      . etc.
 
-Project: CHEF CLAUDE
+  Project: CHEF CLAUDE
 */
 
 /* 
-import lessonGenerator from "../../Aside/index.js"
+  import lessonGenerator from "../../Aside/index.js"
 
-const chapterName = "React State"
-const chapterNum = 3
-const lesson = [
+  const chapterName = "React State"
+  const chapterNum = 3
+  const lesson = [
   "Section 3 Intro",
   "Chef Claude: Header",
   "Chef Claude: form",
@@ -936,7 +941,7 @@ const lesson = [
   "Challenge: Get recipe from the AI chef 🤖👨‍🍳",
   "Format recipe response",
   "Section 3 Outro"
-];
+  ];
 
-lessonGenerator(chapterName, lesson, chapterNum) 
+  lessonGenerator(chapterName, lesson, chapterNum) 
 */

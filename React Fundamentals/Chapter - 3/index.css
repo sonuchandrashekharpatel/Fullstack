@@ -8,7 +8,7 @@
 header box shadow code:
 box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.10), 0px 1px 2px 0px rgba(0, 0, 0, 0.06);
 */
-
+/* 
 * {
     box-sizing: border-box;
 }
@@ -36,10 +36,10 @@ header > img {
 header > h1 {
     font-weight: 400;
 }
-
+ */
 /* Lesson 3: Chef Claude: form */
 
-main {
+/* main {
     padding: 4em 2em;
 
 }
@@ -78,14 +78,50 @@ main {
     content: "+";
     margin-right: 5px;
 }
-
+ */
 
 /* Lesson 4: Chef Claude: Project overview */
 
 
 /* Lesson 5: Event Listeners */
+/* * {
+    box-sizing: border-box;
+}
 
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: whitesmoke;
+}
 
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container > img {
+    width: 100%;
+    border-radius: 10px;
+    transition: filter .1s ease-in-out;
+}
+
+.container > img:hover {
+    filter: brightness(120%);
+}
+
+.container > button {
+    width: 100%;
+    border-radius: 10px;
+    padding: 1rem;
+    border: 2px solid lightgray;
+    background-color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Karla', sans-serif;
+    font-size: 1.3rem;
+}
+ */
 /* Lesson 6: Chef Claude: Map ingredients list */
 
 
@@ -135,15 +171,15 @@ main > .value {
     font-size: 2rem;
     font-weight: bold;
     cursor: pointer;
-}
- */
+} */
+
 /* Lesson 10: useState array destructuring */
 
 
 /* Lesson 11: Changing state */
 
 
-/* Lesson 12: State practice */
+/* Lesson 12: State practice */ 
 /* * {
     box-sizing: border-box;
 }
@@ -222,13 +258,52 @@ body {
 
 
 /* Lesson 15: Ternary practice */
+/* * {
+    box-sizing: border-box;
+}
 
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #262626;
+    color: #D9D9D9;
+    padding: 20px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main > .title {
+    text-align: center;
+}
+
+main > .value {
+    background-color: white;
+    border: none;
+    border-radius: 50%;
+    height: 100px;
+    width: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #262626;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+} */
 
 /* Lesson 16: Toggling state */
 
 
 /* Lesson 17: Complex state: Arrays */
-/* * {
+* {
     box-sizing: border-box;
 }
 
@@ -271,7 +346,7 @@ p {
     margin-block: 10px;
     font-size: 2rem;
 }
- */
+
 /* Lesson 18: Chef Claude: Refactor array state */
 
 
@@ -535,7 +610,7 @@ select {
 
 
 /* Lesson 38: Chef Claude: conditional rendering challenge 1 */
-
+/* 
 ul.ingredients-list {
     margin-bottom: 48px;
 }
@@ -577,7 +652,7 @@ ul.ingredients-list > li {
     font-size: 0.875rem;
     cursor: pointer;
 }
-
+ */
 /* Lesson 39: Chef Claude: conditional rendering challenge 2 */
 
 
@@ -820,7 +895,7 @@ button.on {
 
 
 /* Lesson 57: Format recipe response */
-
+/* 
 .suggested-recipe-container {
     color: #475467;
     line-height: 28px;
@@ -831,7 +906,7 @@ button.on {
 .suggested-recipe-container ul li, .suggested-recipe-container ol li {
     margin-bottom: 8px;
 }
-
+ */
 /* Lesson 58: Section 3 Outro */
 
 /* body {
@@ -839,5 +914,127 @@ button.on {
     background: #000;
     color: green;
     color: #86EFAC;
+}
+ */
+/* 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background: #FAFAF8;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 80px;
+    background: #FFF;
+    box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.10), 0px 1px 2px 0px rgba(0, 0, 0, 0.06);
+}
+
+header > img {
+    width : 50px;
+}
+
+header > h1 {
+    font-weight: 400;
+}
+
+main {
+    padding: 4em 2em;
+
+}
+.add-ingredient-form {
+    display: flex;
+    justify-content: center;
+    height: 38px;
+    gap: 12px;
+}
+
+.add-ingredient-form input {
+    flex-grow: 1;
+    max-width: 400px;
+    min-width: 150px;
+    box-shadow: 0px 1px 2px 0px #0000000D;
+}
+
+.add-ingredient-form > input, .add-ingredient-form > button  {
+    border-radius: 6px;
+    padding: 9px 13px;
+    border: 1px solid #D1D5DB;
+}
+
+.add-ingredient-form > button {
+    background: #141413;
+    color: #FAFAF8;
+    padding: 9px 17px;
+    border:none;
+    font-family: "Inter", sans-serif;
+    font-size: .875rem;
+    font-weight: 500;
+}
+
+
+.add-ingredient-form > button::before {
+    content: "+";
+    margin-right: 5px;
+}
+
+ul.ingredients-list {
+    margin-bottom: 48px;
+}
+
+ul.ingredients-list > li {
+    color: #475467;
+    line-height: 28px;
+}
+
+.get-recipe-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+    background: #F0EFEB;
+    padding: 10px 28px;
+}
+
+.get-recipe-container h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.get-recipe-container p {
+    color: #6B7280;
+    font-size: 0.875rem;
+    line-height: 20px;
+}
+
+.get-recipe-container button {
+    border: none;
+    border-radius: 6px;
+    background: #D17557;
+    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+    color: #FAFAF8;
+    padding: 9px 17px;
+    font-family: Inter, sans-serif;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.suggested-recipe-container {
+    color: #475467;
+    line-height: 28px;
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+.suggested-recipe-container ul li, .suggested-recipe-container ol li {
+    margin-bottom: 8px;
 }
  */

@@ -1,6 +1,6 @@
 /* Chapter - 3: React State */
 /* Lesson 61: Update: "scrollIntoView() iFrame  bug fix" */
-
+/* 
 import { useState, useRef, useEffect } from "react"
 import ClaudeRecipe from "./ClaudeRecipe"
 import IngredientsList from "./IngredientsList"
@@ -63,7 +63,7 @@ export default function Main() {
         </main>
     )
 }
-
+ */
 
 /* Lesson 60: Update: "useEffect practice: scrollIntoView()" */
 /**
@@ -715,6 +715,40 @@ export default function Main() {
     )
 } */
 
+export default function Main() {
+    const ingredients = ["Chicken", "Oregano", "Tomatoes"]
+
+    const listItems = ingredients.map(item => <li key={item}>{item}</li>)
+
+    function handleSubmit(e) {
+        e.preventDefault()
+        const formData = new FormData(e.currentTarget)
+        const newIngredient = formData.get("ingredient")
+        
+        console.log(newIngredient)
+        ingredients.push(newIngredient)
+        console.log(ingredients)
+    }
+    return (
+        <main>
+            <form className='add-ingredient-form' onSubmit={handleSubmit}>
+
+                <input 
+                    type='text' 
+                    placeholder='e.g. Oregano'
+                    name='ingredient'
+                    aria-label='ingredient'
+                >
+                </input>
+
+                <button>Add Ingredient</button>
+            </form>
+            <ul>
+                {listItems}
+            </ul>
+        </main>
+    )
+}
 /* Lesson 3: Chef Claude: form */
 
 /* 
