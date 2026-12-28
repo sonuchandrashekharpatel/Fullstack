@@ -273,15 +273,15 @@ function App() {
           <legend>Dietary Restriction</legend>
           <label>
             <input type="checkbox" name="dietaryRestriction" value="Kosher" />
-            Unemployed
+            Kosher
           </label>
           <label>
             <input type="checkbox"  name="dietaryRestriction" value="Vegan" />
-            Part-time
+            Vegan
           </label>
           <label>
-            <input type="checkbox"  name="dietaryRestriction" defaultChecked={true} value="Gluted free" />
-            Full-time
+            <input type="checkbox"  name="dietaryRestriction" defaultChecked={true} value="Gluten free" />
+            Gluten-free
           </label>
           
         </fieldset>
@@ -517,13 +517,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 
 /* Lesson 25: Chef Claude: Refactor form submission 👻*/
 
-/* 
+
 import ReactDOM from 'react-dom/client';
 import App from "./App"
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 
- */
+
 
 /* Lesson 24: Form action 👻 */
 
@@ -712,14 +712,14 @@ parameter, which you can use to determine your new value of state.
 
 
 /* Lesson 9: useState 👻*/
-
+/* 
 import { createRoot } from "react-dom/client"
 import App from "./App.jsx"
 
 const root = createRoot(document.getElementById("root"))
 
 root.render(<App />)
-
+ */
 /* Lesson 8: Props vs. State: State */
 
 /* 

@@ -520,6 +520,18 @@ export default function App() {
 } 
  */
 
+import Header from "./components/Header"
+import Main from './components/Main'
+
+export default function App() {
+    return (
+        <>
+            <Header />
+            <Main />
+        </>
+    )
+} 
+
 /* Lesson 20: Complex state: updating state objects 👻👻*/
 /* 
 import React from "react"
@@ -582,6 +594,8 @@ export default function App() {
  */
 
 /* Lesson 19: Complex state: Objects 👻👻👻*/
+
+
 /**
  * Challenge: Fill in the values in the markup
  * using the properties of our state object above
@@ -654,8 +668,8 @@ export default function App() {
 
 /* Lesson 18: Chef Claude: Refactor array state 👻*/
 /* 
-import Header from "./components/Header"
-import Main from './components/Main'
+import Header from "./components/Header.jsx"
+import Main from "./components/Main.jsx"
 
 export default function App() {
     return (
@@ -664,40 +678,12 @@ export default function App() {
             <Main />
         </>
     )
-} 
+}
  */
 
+
+
 /* Lesson 17: Complex state: Arrays 👻👻👻*/
-import { useState } from 'react'
-
-export default function App() {
-  /**
-     * Challenge: Convert the code below to use an array
-     * held in state instead of a local variable. Initialize 
-     * the state array as an empty array
-     * 
-     * Don't worry about fixing `addFavoriteThing` quite yet.
-     */
-  const [myFavoriteThings, setMyFavoriteThings] = useState([])
-
-  const allFavoriteThings = ["💦🌹", "😺", "💡🫖", "🔥🧤", "🟤🎁", 
-  "🐴", "🍎🥧", "🚪🔔", "🛷🔔", "🥩🍝"]
-  const thingsElements = myFavoriteThings.map(thing => <p key={thing}>{thing}</p>)
-
-  function addFavoriteThing() {
-    // We'll work on this next, nothing to do here yet.
-    setMyFavoriteThings(prevFavThings => [...prevFavThings, allFavoriteThings[prevFavThings.length]])
-  }
-  
-  return (
-    <main>
-      <button onClick={addFavoriteThing}>Add item</button>
-      <section aria-live="polite">
-        {thingsElements}
-      </section>
-    </main>
-  )
-}
 /**
  * Challenge: Convert the code below to use an array
  * held in state instead of a local variable. Initialize 
@@ -741,7 +727,6 @@ export default function App() {
  */
 
 /* Lesson 16: Toggling state 👻*/
-
 /**
  * Challenge: 
  * - Initialize state for `isGoingOut` as a boolean
@@ -769,7 +754,6 @@ export default function App() {
  */
 
 /* Lesson 15: Ternary practice 👻👻*/
-
 /**
  * Challenge: Replace the if/else below with a ternary
  * to determine the text that should display on the page
@@ -843,7 +827,6 @@ export default function App() {
  */
 
 /* Lesson 12: State practice 👻👻👻👻*/
-
 /**
  * Challenge: 
  * Create state to track our count value (initial value is 0)
@@ -939,8 +922,6 @@ export default function App() {
 }
  */
 
-
-
 /* Lesson 9: useState 👻*/
 /* 
 import React from 'react'
@@ -977,19 +958,7 @@ export default function App() {
         </>
     )
 } */
-/* 
-import Header from "./components/Header.jsx"
-import Main from "./components/Main.jsx"
 
-export default function App() {
-    return (
-        <>
-            <Header />
-            <Main />
-        </>
-    )
-}
- */
 /* Lesson 2: Chef Claude: Header 👻*/
 /* 
 import Header from "./components/Header.jsx"
