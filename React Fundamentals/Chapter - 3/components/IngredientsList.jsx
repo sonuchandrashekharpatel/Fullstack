@@ -1,5 +1,5 @@
 /* Lesson 59: Update: "Sneak peak: ref" */
-
+/* 
 export default function IngredientsList(props) {
    
     const ingredientsListItems = props.ingredients.map(item => <li key={item}>{item}</li>)
@@ -19,8 +19,11 @@ export default function IngredientsList(props) {
         </section>
     )
 }
+ */
 
 // Previous
+/* Lesson 51: Chef Claude challenge: refactor to separate components 👻👻*/
+
 /* 
 export default function IngredientsList({ingredients, getRecipe}) {
    
@@ -41,3 +44,22 @@ export default function IngredientsList({ingredients, getRecipe}) {
         </section>
     )
 } */
+
+export default function IngredientsList({ingredients, getRecipe}) {
+
+    const ingredientsListItems = ingredients.map(item => <li key={item}>{item}</li>)
+
+    return (
+        <section>
+            <h2>Ingredients on hand:</h2>
+            <ul className="ingredients-list" aria-live="polite">{ingredientsListItems}</ul>
+            {ingredientsListItems.length > 3 &&  <div className="get-recipe-container">
+                <div>
+                    <h3>Ready for a recipe?</h3>
+                    <p>Generate a recipe from your list of ingredients.</p>
+                </div>
+                <button onClick={getRecipe}>Get a recipe</button>
+            </div>}
+        </section>
+    )
+}
