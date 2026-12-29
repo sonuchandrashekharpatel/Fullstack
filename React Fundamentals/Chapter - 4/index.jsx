@@ -1,4 +1,4 @@
-/* Chapter - 4: Side Effect */
+/* Chapter - 4: Side Effects */
 
 /* Lesson 22: Section 4 Outro */
 

@@ -3,9 +3,7 @@
 /* Lesson 25: Section 2 Recap */
 /* 
   What we've learned:
-  1. Why reusability is important.
-  2. Props
-  3. Creating components from an array of data
+
 
 */
 

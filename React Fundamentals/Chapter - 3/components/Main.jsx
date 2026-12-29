@@ -347,8 +347,9 @@ import { getRecipeFromAI } from "../ai.js"
 
 export default function Main() {
 
-    const [ingredients, setIngredients] = useState(["Tomato", "Potato", "Peas", "Mint"])
+    const [ingredients, setIngredients] = useState([])
     const [recipeShown, setRecipeShown] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
     const [recipe, setRecipe] = useState("")
 
 
@@ -360,10 +361,14 @@ export default function Main() {
     }
 
     async function getRecipe() {
-        const recipe = await getRecipeFromAI(ingredients)
-        console.log(recipe)
 
+        setIsLoading(true)
+
+        const recipe = await getRecipeFromAI(ingredients)
+        
+        setRecipe(recipe)
         setRecipeShown(true)
+        setIsLoading(false)
     }
 
     return (
@@ -380,8 +385,8 @@ export default function Main() {
 
                 <button>Add Ingredient</button>
             </form>
-            {ingredients.length > 0 && <IngredientsList getRecipe={getRecipe} ingredients={ingredients} />}
-            { recipeShown  &&  <ClaudeRecipe />}
+            {ingredients.length > 0 && <IngredientsList getRecipe={getRecipe} ingredients={ingredients} isLoading={isLoading} />}
+            { recipeShown  &&  <ClaudeRecipe  recipe={recipe}/>}
         </main>
     )
 }
