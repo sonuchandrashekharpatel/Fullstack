@@ -26,7 +26,7 @@ to assign ids to elements.
 */
 
 /* Lesson 18: Meme Generator - Get random meme 👻*/
-import Header from "./components/Header"
+/* import Header from "./components/Header"
 import Main from "./components/Main"
 
 export default function App() {
@@ -37,7 +37,7 @@ export default function App() {
         </>
     )
 }
-
+ */
 /* Lesson 17: useEffect cleanup function */
 
 
@@ -307,7 +307,7 @@ Main Principles:
 
 
 /* Lesson 2: Meme Generator Starting Point 👻*/
-/* 
+
 import Header from "./components/Header"
 import Main from "./components/Main"
 
@@ -318,4 +318,4 @@ export default function App() {
             <Main />
         </>
     )
-} */
+}

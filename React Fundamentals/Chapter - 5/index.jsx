@@ -58,7 +58,7 @@ import App from "./App"
 
 const root = createRoot(document.getElementById("root"))
 
-root.render(<App />)
+root.render(<App />)j
 
 /* Lesson 1: Tenzies Intro */
 
