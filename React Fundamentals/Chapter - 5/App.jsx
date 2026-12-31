@@ -1,24 +1,73 @@
 /* Chapter - 5: Capstone Project #1 - Tenzies */
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
+import {nanoid} from "nanoid"
+import Confetti from "react-confetti"
 import Die from "./components/Die.jsx"
 
 export default function App() {
     
     const [dice, setDice] = useState(() => generateAllNewDice())
 
-    const diceElements = dice.map(value => <Die value={value} />)
+    const btnRef = useRef(null)
+    const gameWon = dice.every(die => die.isHeld && die.value === dice[0].value)
+    
+    useEffect(() => {
+        if(gameWon) btnRef.current.focus()
+    }, [gameWon])
+
+    const diceElements = dice.map(die => <Die 
+        key={die.id}
+        value={die.value} 
+        isHeld={die.isHeld}
+        hold={() => hold(die.id)}
+
+        />
+    )
+
 
     function generateAllNewDice() {
         return new Array(10)
             .fill(0)
-            .map(() => Math.ceil(Math.random() * 6))
+            .map(() => {
+                return {
+                    id: nanoid(),
+                    value: Math.ceil(Math.random() * 6),
+                    isHeld: false
+                }
+            })
+    }
+
+    function hold(id) {
+        setDice(prevDice => {
+            return prevDice.map( die => die.id === id ? { ...die, isHeld: !die.isHeld } : die)
+        })
+    }
+
+    function rollDice(){
+        if(gameWon){
+            setDice(generateAllNewDice())
+        } else {
+            setDice(prevDice => 
+                prevDice.map(die => die.isHeld ? 
+                    die : 
+                    {...die, value: Math.ceil(Math.random() * 6)}
+                )
+            )
+        }
     }
 
     return (
         <main>
+            {gameWon && <Confetti />}
+            {gameWon && <p aria-live="polite" className="sr-only" >Congratulation! You've won the game press "New Game" button to start game</p>}
+
+            <h1 className="title">Tenzies</h1>
+            <p className="instructions">Roll until all dice are the same. Click each die to freeze it at its current value between rolls.</p>
             <div className='dice-container'>
                 {diceElements}
             </div>
+
+            <button ref={btnRef} className="roll-dice" onClick={rollDice}>{gameWon ? "New Game" : "Roll Dice"}</button>
         </main>
     )
 }
