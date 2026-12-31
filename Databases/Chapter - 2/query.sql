@@ -4,7 +4,7 @@
 /* 
 Recap:
     SELECT and FROM 
-    to get records from out table
+    to get records from our table
 
     WHERE
     So we can write conditions to filter rows.

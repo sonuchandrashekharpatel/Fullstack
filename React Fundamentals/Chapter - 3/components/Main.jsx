@@ -1,4 +1,63 @@
 /* Chapter - 3: React State */
+import { useState, useRef, useEffect } from 'react'
+import  ClaudeRecipe from './ClaudeRecipe.jsx'
+import  IngredientsList from "./IngredientsList.jsx"
+import { getRecipeFromAI } from "../ai.js"
+
+export default function Main() {
+
+    const [ingredients, setIngredients] = useState([])
+    const [recipeShown, setRecipeShown] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
+    const [recipe, setRecipe] = useState("")
+
+    const recipeSection = useRef(null)
+
+    useEffect(() => {
+
+        if(recipeSection.current) {
+            recipeSection.current.scrollIntoView({behavior: "smooth"})
+            
+        }
+        
+    }, [recipe])
+    function addIngredient(formData) {
+        
+        const newIngredient = formData.get("ingredient")
+        
+        setIngredients(prevIngredients => [...prevIngredients, newIngredient])
+    }
+
+    async function getRecipe() {
+
+        setIsLoading(true)
+
+        const recipe = await getRecipeFromAI(ingredients)
+        
+        setRecipe(recipe)
+        setRecipeShown(true)
+        setIsLoading(false)
+    }
+
+    return (
+        <main>
+            <form className='add-ingredient-form' action={addIngredient}>
+
+                <input 
+                    type='text' 
+                    placeholder='e.g. Oregano'
+                    name='ingredient'
+                    aria-label='ingredient'
+                >
+                </input>
+
+                <button>Add Ingredient</button>
+            </form>
+            {ingredients.length > 0 && <IngredientsList getRecipe={getRecipe} ingredients={ingredients} isLoading={isLoading} ref={recipeSection}/>}
+            { recipeShown  &&  <ClaudeRecipe  recipe={recipe} />}
+        </main>
+    )
+}
 /* Lesson 61: Update: "scrollIntoView() iFrame  bug fix" */
 /* 
 import { useState, useRef, useEffect } from "react"
@@ -340,56 +399,7 @@ export default function Main() {
 
 
 /* Lesson 51: Chef Claude challenge: refactor to separate components 👻👻*/
-import { useState } from 'react'
-import  ClaudeRecipe from './ClaudeRecipe.jsx'
-import  IngredientsList from "./IngredientsList.jsx"
-import { getRecipeFromAI } from "../ai.js"
 
-export default function Main() {
-
-    const [ingredients, setIngredients] = useState([])
-    const [recipeShown, setRecipeShown] = useState(false)
-    const [isLoading, setIsLoading] = useState(false)
-    const [recipe, setRecipe] = useState("")
-
-
-    function addIngredient(formData) {
-        
-        const newIngredient = formData.get("ingredient")
-        
-        setIngredients(prevIngredients => [...prevIngredients, newIngredient])
-    }
-
-    async function getRecipe() {
-
-        setIsLoading(true)
-
-        const recipe = await getRecipeFromAI(ingredients)
-        
-        setRecipe(recipe)
-        setRecipeShown(true)
-        setIsLoading(false)
-    }
-
-    return (
-        <main>
-            <form className='add-ingredient-form' action={addIngredient}>
-
-                <input 
-                    type='text' 
-                    placeholder='e.g. Oregano'
-                    name='ingredient'
-                    aria-label='ingredient'
-                >
-                </input>
-
-                <button>Add Ingredient</button>
-            </form>
-            {ingredients.length > 0 && <IngredientsList getRecipe={getRecipe} ingredients={ingredients} isLoading={isLoading} />}
-            { recipeShown  &&  <ClaudeRecipe  recipe={recipe}/>}
-        </main>
-    )
-}
 /* 
 import { useState } from "react"
 import ClaudeRecipe from "./ClaudeRecipe"

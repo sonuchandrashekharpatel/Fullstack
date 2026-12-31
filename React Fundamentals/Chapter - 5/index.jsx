@@ -1,5 +1,10 @@
 /* Chapter - 5: Capstone Project #1 - Tenzies */
+import { createRoot } from "react-dom/client"
+import App from "./App.jsx"
 
+const root = createRoot(document.getElementById("root"))
+
+root.render(<App />)
 /* Lesson 19: Tenzies Outro */
 
 
@@ -52,14 +57,14 @@
 
 
 /* Lesson 2: Tenzies: Setup 👻*/
-
+/* 
 import { createRoot } from "react-dom/client"
 import App from "./App"
 
 const root = createRoot(document.getElementById("root"))
 
-root.render(<App />)j
-
+root.render(<App />)
+ */
 /* Lesson 1: Tenzies Intro */
 
 

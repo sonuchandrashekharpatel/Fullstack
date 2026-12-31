@@ -18,11 +18,13 @@ Recap:
 /* Lesson 19: Sneak peak: refs */
 /* 
 useRef:
-    1. Refs are similar to state, except:
+    Refs are similar to state, except:
+    1. You can mutate them directly
     2. Changing them does not cause a re-render
 
 They are commonaly used for accessing DOM nodes without needing
 to assign ids to elements.
+
 */
 
 /* Lesson 18: Meme Generator - Get random meme 👻*/

@@ -1,5 +1,11 @@
+export default function Die(props){
+    return (
+        <button>{props.value}</button>
+    )
+} 
+
 /* Lesson 17: Tenzies: Accessibility Improvements */
-export default function Die(props) {
+/* export default function Die(props) {
     const styles = props.isHeld ? { backgroundColor: '#59E391'} : null
     return (
         <button 
@@ -11,7 +17,7 @@ export default function Die(props) {
         </button>
     )
 }
-
+ */
 /* Lesson 8: Tenzies: Styling held dice 👻*/
 /* 
 export default function Die(props) {

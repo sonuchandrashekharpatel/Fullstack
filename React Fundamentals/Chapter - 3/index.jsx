@@ -2,11 +2,12 @@
 
 /* Lesson 59: Update: "useEffect practice: scrollIntoView()" */
 
-/* Lesson 59: Update */
+/* Lesson 59: Update: Sneak peak: ref */
 
 /* 
 useRef:
-    1. Refs are similar to state, except:
+    Refs are similar to state, except:
+    1. Refs are mutable
     2. Changing them does not cause a re-render
 
 They are commonaly used for accessing DOM nodes without needing

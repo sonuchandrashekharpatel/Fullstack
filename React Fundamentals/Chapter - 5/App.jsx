@@ -1,5 +1,27 @@
 /* Chapter - 5: Capstone Project #1 - Tenzies */
+import { useState } from "react"
+import Die from "./components/Die.jsx"
 
+export default function App() {
+    
+    const [dice, setDice] = useState(() => generateAllNewDice())
+
+    const diceElements = dice.map(value => <Die value={value} />)
+
+    function generateAllNewDice() {
+        return new Array(10)
+            .fill(0)
+            .map(() => Math.ceil(Math.random() * 6))
+    }
+
+    return (
+        <main>
+            <div className='dice-container'>
+                {diceElements}
+            </div>
+        </main>
+    )
+}
 /* Lesson 19: Tenzies Outro */
 /* 
 Extra credits ideas:
@@ -32,7 +54,7 @@ Extra credits ideas:
  *    tool have we learned about that allows us to do that?
  */
 
-import Die from "./components/Die";
+/* import Die from "./components/Die";
 import { useState, useEffect, useRef } from 'react'
 import { nanoid } from 'nanoid'
 import { useWindowSize } from "react-use";
@@ -114,7 +136,7 @@ export default function App() {
         </main>
     )
 }
-
+ */
 
 /* Lesson 17: Tenzies: Accessibility Improvements */
 

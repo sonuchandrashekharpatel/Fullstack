@@ -23,7 +23,7 @@ export default function IngredientsList(props) {
 
 /* Lesson 51: Chef Claude challenge: refactor to separate components 👻👻*/
 
-export default function IngredientsList({ingredients, getRecipe, isLoading}) {
+export default function IngredientsList({ingredients, getRecipe, isLoading, ref}) {
 
     const ingredientsListItems = ingredients.map(item => <li key={item}>{item}</li>)
 
@@ -31,8 +31,8 @@ export default function IngredientsList({ingredients, getRecipe, isLoading}) {
         <section>
             <h2>Ingredients on hand:</h2>
             <ul className="ingredients-list" aria-live="polite">{ingredientsListItems}</ul>
-            {ingredientsListItems.length > 3 &&  <div className="get-recipe-container">
-                <div>
+            {ingredientsListItems.length > 2 &&  <div className="get-recipe-container">
+                <div ref={ref}>
                     <h3>Ready for a recipe?</h3>
                     <p>Generate a recipe from your list of ingredients.</p>
                 </div>
