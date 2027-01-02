@@ -1,6 +1,80 @@
 
 /* Chapter - 6: Capstone Project #2 - Assembly: Endgame */
+import React from "react"
+import Header from "./components/Header.jsx"
+import {languages} from "./languages.js"
+import { clsx } from "clsx"
 
+export default function App() {
+
+    const [currentWord, setCurrentWord] = React.useState("react")
+    const [guessedLetters, setGuessedLetters] = React.useState([])
+
+    const wrongGuessCount = guessedLetters.filter(letter => !currentWord.includes(letter)).length
+    const isGameLost = wrongGuessCount >= 8
+    const isGameWon = currentWord.split("").every(letter => guessedLetters.includes(letter))
+    const isGameOver = isGameWon || isGameLost
+    
+    const languageChips = languages.map((lang, index) => {
+        
+        const chipsClass = clsx("chip", index < wrongGuessCount && "lost")
+        return <p 
+            key={lang.name}
+            className= {chipsClass}
+            style={{
+                backgroundColor: lang.backgroundColor,
+                color: lang.color
+            }}
+        >
+            {lang.name}
+        </p>  
+    })
+    
+    const word = currentWord
+        .split("")
+        .map((letter, index) => {
+            return <span 
+                key={index} 
+                className="letter"
+            >
+                {guessedLetters.includes(letter) ? letter.toUpperCase() : ""}
+            </span>
+        })
+
+    const alphabet = "abcdefghijklmnopqrstuvwxyz"
+
+    const keyboardBtn = alphabet.split("").map(letter => {
+
+        const isCorrect = guessedLetters.includes(letter) &&  currentWord.includes(letter) 
+        const isWrong = guessedLetters.includes(letter) && !currentWord.includes(letter)
+
+        const btnClass = clsx(isCorrect && "correct", isWrong && "wrong")
+        return <button key={letter} className={btnClass} onClick={() => addGuessedLetter(letter)}>{letter.toUpperCase()}</button>
+    })
+
+    function addGuessedLetter(letter) {
+        setGuessedLetters(prevGuessed => prevGuessed.includes(letter) ? prevGuessed : [...prevGuessed, letter])
+    }
+
+    return (
+        <main>
+            <Header />
+            {isGameWon && <section className="game-status won">
+                <h2>You win!</h2>
+                <p>Well done! 🎉</p>
+            </section>}
+            {isGameLost && <section className="game-status lost">
+                <h2>Game over!</h2>
+                <p>You lose! Better start learning Assembly 😭</p>
+            </section>}
+
+            <section className="language-chips">{languageChips}</section>
+            <section className="word">{word}</section>
+            <section className="keyboard">{keyboardBtn}</section>
+            {isGameOver && <button className="new-game">New Game</button>}
+        </main>
+    )
+}
 
 /* Lesson 26: Assembly Endgame Outro */
 /* 
@@ -24,7 +98,7 @@ Extra credit ideas:
  * 
  * Challenge: 🎊🎊🎊🎊🎊
  */
-
+/* 
 import Header from "./components/Header"
 import { getFarewellText, getRandomWord } from "./utils"
 import { languages } from "./languages"
@@ -162,7 +236,7 @@ export default function AssemblyEndgame() {
         </main>
     )
 }
-
+ */
 
 /* Lesson 24: Assembly Endgame - Display missed letters when lost 👻*/
 /**
